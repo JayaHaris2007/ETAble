@@ -1,7 +1,10 @@
 import React from 'react';
 import { X, User, Store, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 export default function RoleSelectionModal({ isOpen, onClose }) {
+    const navigate = useNavigate();
+
     if (!isOpen) return null;
 
     return (
@@ -24,6 +27,7 @@ export default function RoleSelectionModal({ isOpen, onClose }) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Diner Option */}
                     <button
+                        onClick={() => navigate('/register-diner')}
                         className="group relative text-left border-2 border-gray-100 rounded-2xl p-8 hover:border-brand-orange hover:shadow-lg transition-all duration-300 overflow-hidden bg-white"
                     >
                         {/* Subtle Hover Background */}
@@ -47,6 +51,7 @@ export default function RoleSelectionModal({ isOpen, onClose }) {
 
                     {/* Restaurant Option */}
                     <button
+                        onClick={() => navigate('/register-partner')}
                         className="group relative text-left border-2 border-gray-100 rounded-2xl p-8 hover:border-brand-yellow hover:shadow-lg transition-all duration-300 overflow-hidden bg-white"
                     >
                         {/* Subtle Hover Background */}
